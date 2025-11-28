@@ -3,6 +3,10 @@ import { getDb } from '@/lib/db';
 import { getAdminFromRequest } from '@/lib/auth';
 import { ObjectId } from 'mongodb';
 
+// Mark as dynamic to prevent static analysis during build
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 // POST - Admin: Verify donation
 export async function POST(
   req: NextRequest,

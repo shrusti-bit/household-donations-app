@@ -3,6 +3,10 @@ import { getDb } from '@/lib/db';
 import { ObjectId } from 'mongodb';
 import PDFDocument from 'pdfkit';
 
+// Mark as dynamic to prevent static analysis during build
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ donationId: string }> }

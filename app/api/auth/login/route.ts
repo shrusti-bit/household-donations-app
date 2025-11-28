@@ -3,6 +3,10 @@ import { getDb } from '@/lib/db';
 import { verifyPassword, generateToken, ensureAdminExists } from '@/lib/auth';
 import { cookies } from 'next/headers';
 
+// Mark as dynamic to prevent static analysis during build
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 export async function POST(req: NextRequest) {
   try {
     await ensureAdminExists();

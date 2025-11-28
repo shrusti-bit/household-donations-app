@@ -3,6 +3,10 @@ import { getDb } from '@/lib/db';
 import { getAdminFromRequest } from '@/lib/auth';
 import { ObjectId } from 'mongodb';
 
+// Mark as dynamic to prevent static analysis during build
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 // GET - Public: Get all items
 export async function GET(req: NextRequest) {
   try {

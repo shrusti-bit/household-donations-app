@@ -29,34 +29,50 @@ export default function Home() {
 
   useEffect(() => {
     fetchItems();
-    // Create snowflakes
-    createSnowflakes();
+    // Create snowflakes after component mounts
+    if (typeof window !== 'undefined') {
+      setTimeout(() => {
+        createSnowflakes();
+      }, 100);
+    }
   }, []);
 
   const createSnowflakes = () => {
-    const snowflakes = ['❄️', '❅', '❆', '❄'];
-    const container = document.getElementById('snowflakes');
-    if (!container) return;
+    try {
+      const snowflakes = ['❄️', '❅', '❆', '❄'];
+      const container = document.getElementById('snowflakes');
+      if (!container) return;
 
-    for (let i = 0; i < 30; i++) {
-      const snowflake = document.createElement('div');
-      snowflake.className = 'snowflake';
-      snowflake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
-      snowflake.style.left = Math.random() * 100 + '%';
-      snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
-      snowflake.style.animationDelay = Math.random() * 2 + 's';
-      snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
-      container.appendChild(snowflake);
+      // Clear existing snowflakes
+      container.innerHTML = '';
+
+      for (let i = 0; i < 30; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+        snowflake.style.left = Math.random() * 100 + '%';
+        snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        snowflake.style.animationDelay = Math.random() * 2 + 's';
+        snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        container.appendChild(snowflake);
+      }
+    } catch (error) {
+      console.error('Error creating snowflakes:', error);
+      // Silently fail - snowflakes are just decorative
     }
   };
 
   const fetchItems = async () => {
     try {
       const res = await fetch('/api/items');
+      if (!res.ok) {
+        throw new Error(`Failed to fetch items: ${res.statusText}`);
+      }
       const data = await res.json();
-      setItems(data);
+      setItems(data || []);
     } catch (error) {
       console.error('Error fetching items:', error);
+      setItems([]); // Set empty array on error
     } finally {
       setLoading(false);
     }
